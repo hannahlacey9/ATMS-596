@@ -2,7 +2,7 @@
 # CMIP6 Monsoon Precipitation: Spatial Scale and Observational 
 #                      Product Dependence
 # 02a_domain_map.R
-
+#
 # Hannah Lacey
 # Advisor: Dr. Ryan Sriver
 # ATMS596
@@ -90,6 +90,7 @@ domain_map <- ggplot() +
     expand = FALSE
   ) +
   labs(
+    title = "Nested study domains across mainland Southeast Asia",
     x = "Longitude",
     y = "Latitude"
   ) +
