@@ -445,6 +445,105 @@ for (domain_name in final_domain_order) {
 }
 
 # ============================================================
+# Figure: ERA5 and APHRODITE seasonal precipitation
+# across all four domains
+# ============================================================
+
+observational_timeseries_plot_data <- bind_rows(
+  land_msea_seasonal_comparison %>%
+    filter(dataset %in% c("ERA5", "APHRODITE")) %>%
+    mutate(domain = "Mainland Southeast Asia"),
+  
+  thailand_seasonal_comparison %>%
+    filter(dataset %in% c("ERA5", "APHRODITE")) %>%
+    mutate(domain = "Thailand"),
+  
+  basin_seasonal_comparison %>%
+    filter(dataset %in% c("ERA5", "APHRODITE")) %>%
+    mutate(domain = "Chao Phraya River Basin"),
+  
+  ayutthaya_seasonal_comparison %>%
+    filter(dataset %in% c("ERA5", "APHRODITE")) %>%
+    mutate(domain = "City of Ayutthaya")
+) %>%
+  mutate(
+    domain = factor(
+      domain,
+      levels = c(
+        "Mainland Southeast Asia",
+        "Thailand",
+        "Chao Phraya River Basin",
+        "City of Ayutthaya"
+      )
+    ),
+    dataset = factor(
+      dataset,
+      levels = c("ERA5", "APHRODITE")
+    )
+  )
+
+
+observational_timeseries_plot <- ggplot(
+  observational_timeseries_plot_data,
+  aes(
+    x = year,
+    y = precip,
+    colour = dataset
+  )
+) +
+  geom_line(
+    linewidth = 0.8
+  ) +
+  geom_point(
+    size = 1.2
+  ) +
+  facet_wrap(
+    ~ domain,
+    ncol = 2
+  ) +
+  scale_colour_manual(
+    values = c(
+      "ERA5" = "blue3",
+      "APHRODITE" = "red3"
+    )
+  ) +
+  scale_x_continuous(
+    breaks = seq(1985, 2015, 5)
+  ) +
+  labs(
+    title = "Historical May–October precipitation in ERA5 and APHRODITE",
+    subtitle = "1985–2014 seasonal totals across four spatial scales",
+    x = "Year",
+    y = "May–October precipitation (mm)",
+    colour = NULL
+  ) +
+  theme_bw() +
+  theme(
+    legend.position = "bottom",
+    strip.text = element_text(
+      face = "bold",
+      size = 10
+    ),
+    plot.title = element_text(
+      face = "bold"
+    )
+  )
+
+print(observational_timeseries_plot)
+
+
+ggsave(
+  file.path(
+    figures_dir,
+    "era5_aphrodite_timeseries_all_domains.png"
+  ),
+  observational_timeseries_plot,
+  width = 10,
+  height = 7,
+  dpi = 300
+)
+
+# ============================================================
 # OUTPUTS FOR NEXT ANALYSIS STEP
 # ============================================================
 
